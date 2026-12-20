@@ -214,9 +214,12 @@
     root.innerHTML = '';
 
     if (!S.games.length) {
+      // unser eigener weißer 3D-Würfel statt Emoji; Antippen würfelt
+      const pal = document.documentElement.dataset.palette;
+      const logo = h('span', { class: 'empty-logo', html: logoHtml(pal, 54, { solo: true }), onclick: e => rollLogo(e.currentTarget) });
       root.append(h('div', { class: 'empty', style: 'margin-top:24px' },
-        h('span', { class: 'big' }, '🎲'),
-        'Noch keine Spiele.', h('br'), 'Starte dein erstes Spiel!'));
+        logo, 'Noch keine Spiele.', h('br'), 'Starte dein erstes Spiel!'));
+      mountLogo(logo, pal);
       return;
     }
 
@@ -250,7 +253,7 @@
         h('span', { class: 'gc-date' }, fmtDate(g.finishedAt || g.updated)),
         g.endedEarly && h('span', { class: 'gc-early' }, 'vorzeitig beendet')),
       h('div', { class: 'gc-win' },
-        h('span', { class: 'cup' }, g.players.length > 1 ? '🏆' : '🎲'),
+        h('span', { class: 'cup' }, '🏆'),
         h('span', { class: 'wn' }, winners.map(w => w.p.name).join(' & ')),
         h('span', { class: 'wp' }, r[0].t)),
       rest.length && h('div', { class: 'gc-rest' }, rest.map(x => `${x.p.name} ${x.t}`).join('  ·  ')));
@@ -850,18 +853,20 @@
   }
 
   // size = Kantenlänge des ganzen Logos in px
-  function logoHtml(pal, size) {
+  // opts.solo: nur der weiße Würfel, ohne Hintergrund, füllt die ganze Fläche
+  function logoHtml(pal, size, opts = {}) {
     const ink = (PALETTES[pal] || PALETTES.petrol).ink;
     const die = cls => {
       const cfg = DICE[cls];
       const [rx, ry] = ORIENT[cfg.start];
-      const s = size * cfg.pct;
+      const s = opts.solo ? size : size * cfg.pct;
       const body = use3D()
         ? `<canvas class="lg-cv" data-s="${s}"></canvas>`
         : `<span class="lg-cube" style="transform:${cubeTransform(cfg, rx, ry)}">${cubePieces(s)}</span>`;
       return `<span class="lg-die ${cls}" style="--s:${s.toFixed(2)}px" data-rx="${rx}" data-ry="${ry}">` +
         `<span class="lg-float"><span class="lg-spin">${body}</span></span></span>`;
     };
+    if (opts.solo) return `<span class="lg lg-solo" style="--ink:${ink}">${die('lg-d2')}</span>`;
     return `<span class="lg" style="--ink:${ink}"><span class="lg-bg"></span>${die('lg-d1')}${die('lg-d2')}</span>`;
   }
 

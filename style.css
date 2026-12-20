@@ -259,7 +259,9 @@ input {
   border-radius: 22px;
   line-height: 1.5;
 }
-.empty .big { font-size: 42px; display: block; margin-bottom: 8px; }
+.empty-logo { display: block; width: 54px; height: 54px; margin: 14px auto 26px; cursor: pointer; touch-action: manipulation; }
+.lg-solo .lg-d2 { left: 0; top: 0; width: 100%; height: 100%; }
+.lg-solo .lg-d2 .lg-cv { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3)); }
 
 /* Setup */
 .sub-head { margin: 0 0 6px -6px; }
