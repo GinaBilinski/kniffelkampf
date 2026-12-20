@@ -521,6 +521,7 @@ td.turn .cell:not(.filled):not(.struck) {
   background: var(--surface);
   border: 1px solid var(--line);
 }
+.total .tot.hid { color: var(--muted); border-style: dashed; }
 .total .tot.lead {
   color: var(--on-g);
   border-color: transparent;
@@ -609,6 +610,7 @@ td.turn .cell:not(.filled):not(.struck) {
 }
 .seg button { min-height: 42px; border-radius: 11px; font-weight: 700; font-size: 15px; color: var(--muted); }
 .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.seg2 { grid-template-columns: repeat(2, 1fr); }
 .field-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 4px 8px; }
 
 .text-input {

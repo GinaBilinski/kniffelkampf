@@ -188,7 +188,17 @@
             S.theme = v; save(); applyTheme();
             seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } }, l)));
-    return [h('div', { class: 'field-label' }, 'Farbwelt'), pals, h('div', { class: 'field-label' }, 'Hell / Dunkel'), seg];
+    // Endsumme verstecken: macht es bis zum Schluss spannend (nur die Endsumme, alles andere bleibt sichtbar)
+    const totSeg = h('div', { class: 'seg seg2' },
+      [[false, 'Anzeigen'], [true, 'Verstecken']].map(([v, l]) =>
+        h('button', { type: 'button', class: !!S.hideTotal === v ? 'on' : '',
+          onclick: e => {
+            S.hideTotal = v; save();
+            totSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
+            if (S.screen === 'game') renderGame(); else if (S.screen === 'home') renderHome();
+          } }, l)));
+    return [h('div', { class: 'field-label' }, 'Farbwelt'), pals, h('div', { class: 'field-label' }, 'Hell / Dunkel'), seg,
+      h('div', { class: 'field-label' }, 'Endsumme im Spiel'), totSeg];
   }
 
   /* ================= Navigation ================= */
@@ -243,7 +253,7 @@
         h('span', { class: 'pill' }, hasEntries(g) ? `Runde ${roundOf(g)} / ${CATS.length}` : 'Neu')),
       h('div', { class: 'gc-chips' }, g.players.map(p =>
         h('span', { class: 'chip', style: `--pc:${p.color}` },
-          h('span', { class: 'dot' }), p.name, h('b', {}, totals(p).total)))));
+          h('span', { class: 'dot' }), p.name, !S.hideTotal && h('b', {}, totals(p).total)))));
   }
 
   function doneCard(g) {
@@ -463,6 +473,7 @@
       P.map((p, i) => h('td', {}, fn(T[i], p))));
 
     const best = Math.max(...T.map(t => t.total));
+    const hideTot = S.hideTotal && !g.finished; // nach Spielende wird immer aufgedeckt
 
     const body = h('tbody', {},
       secRow('Oberer Teil'),
@@ -480,7 +491,9 @@
       sumRow('Gesamt oben', t => t.upTotal),
       h('tr', { class: 'total' },
         h('th', { class: 'lbl' }, 'Endsumme'),
-        T.map(t => h('td', {}, h('div', { class: 'tot' + (P.length > 1 && best > 0 && t.total === best ? ' lead' : '') }, t.total)))),
+        T.map(t => h('td', {}, hideTot
+          ? h('div', { class: 'tot hid', 'aria-label': 'versteckt' }, '?')
+          : h('div', { class: 'tot' + (P.length > 1 && best > 0 && t.total === best ? ' lead' : '') }, t.total)))),
     );
 
     const block = $('#block');
@@ -962,6 +975,7 @@
 
   function rollLogo(el) {
     const dice = el.querySelectorAll('.lg-die');
+    if (dice.length === 1) return rollDie(dice[0], 0);
     if (dice[1]) rollDie(dice[1], 0);
     if (dice[0]) rollDie(dice[0], 160);
   }
