@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de" data-palette="petrol" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kniffelkampf">
+  <meta name="theme-color" content="#061214">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-petrol-180.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Kniffelkampf</title>
+</head>
+<body>
+
+  <!-- Start-Intro: Würfel rollen herein (Tippen überspringt) -->
+  <div id="intro" class="intro">
+    <div id="introLogo" class="intro-logo"></div>
+    <div class="intro-name">Kniffelkampf</div>
+  </div>
+
+  <!-- Startseite -->
+  <section id="home" class="screen page" hidden>
+    <div class="page-inner">
+      <header class="home-head">
+        <span id="homeLogo" class="logo-sm idle" aria-hidden="true"></span>
+        <div class="home-title">Kniffelkampf</div>
+        <button id="homeSettings" class="icon-btn" type="button" aria-label="Einstellungen">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        </button>
+      </header>
+      <button id="newGame" class="btn primary xl new-game" type="button"><span class="plus">+</span> Neues Spiel</button>
+      <div id="homeContent"></div>
+    </div>
+  </section>
+
+  <!-- Spieler-Auswahl -->
+  <section id="setup" class="screen page" hidden>
+    <div class="page-inner">
+      <header class="sub-head">
+        <button id="setupBack" class="back-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg> Start
+        </button>
+      </header>
+      <h1 class="page-title">Neues Spiel</h1>
+
+      <div class="card">
+        <div class="card-title">Spieler</div>
+        <div id="names" class="names"></div>
+        <button id="addPlayer" class="btn ghost add" type="button">
+          <span class="plus">+</span> Spieler hinzufügen
+        </button>
+      </div>
+
+      <div id="recent" class="recent"></div>
+
+      <div class="setup-actions">
+        <button id="startGame" class="btn primary xl" type="button">Spiel starten</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Spielblock -->
+  <section id="game" class="screen" hidden>
+    <header class="topbar">
+      <button id="btnHome" class="logo-btn" type="button" aria-label="Zur Startseite">
+        <span id="gameLogo" class="logo-sm idle" aria-hidden="true"></span>
+      </button>
+      <div class="tb-mid">
+        <div class="tb-title">Kniffelkampf</div>
+        <div id="round" class="tb-sub"></div>
+      </div>
+      <div class="tb-right">
+        <button id="btnTrophy" class="icon-btn" type="button" aria-label="Ergebnis" hidden>🏆</button>
+        <button id="btnMenu" class="icon-btn" type="button" aria-label="Menü">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="scroller" class="scroller">
+      <div id="block"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Sheet -->
+  <div id="sheet" class="sheet-wrap" hidden>
+    <div class="backdrop"></div>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="grab"></div>
+      <div class="sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- Gewinner -->
+  <div id="winner" class="overlay" hidden>
+    <div class="win-card">
+      <div class="trophy">🏆</div>
+      <h2 id="winTitle"></h2>
+      <p id="winSub" class="win-sub"></p>
+      <ol id="ranking" class="ranking"></ol>
+      <div class="win-actions">
+        <button id="rematch" class="btn primary xl" type="button">Revanche</button>
+        <button id="closeWinner" class="btn ghost xl" type="button">Block ansehen</button>
+        <button id="winHome" class="btn link" type="button">Zur Startseite</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <canvas id="confetti" hidden></canvas>
+
+  <script src="logo.js"></script>
+  <script src="dice3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
