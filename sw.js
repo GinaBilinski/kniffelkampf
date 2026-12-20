@@ -3,7 +3,7 @@
 // und im Hintergrund online nach einer neueren Version schauen.
 // Hat sich der App-Code geändert, bekommt die App Bescheid und aktualisiert sich
 // unsichtbar, sobald sie in den Hintergrund geht.
-const VERSION = 'kniffelkampf-v9';
+const VERSION = 'kniffelkampf-v10';
 const ICON_V = 2; // muss zu ICON_V in app.js passen
 
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'logo.js', 'dice3d.js', 'manifest.webmanifest'];
