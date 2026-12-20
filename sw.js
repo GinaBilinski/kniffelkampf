@@ -1,26 +1,32 @@
-// Offline-Cache für Kniffelkampf.
-// Strategie: online immer die neueste Version laden (und im Cache ablegen),
-// offline aus dem Cache bedienen.
-const VERSION = 'kniffelkampf-v7';
+// Offline-Speicher für Kniffelkampf.
+// Strategie: sofort aus dem Speicher antworten (schneller Start, Bilder sofort da)
+// und im Hintergrund online nach einer neueren Version schauen.
+// Hat sich der App-Code geändert, bekommt die App Bescheid und aktualisiert sich
+// unsichtbar, sobald sie in den Hintergrund geht.
+const VERSION = 'kniffelkampf-v8';
+const ICON_V = 2; // muss zu ICON_V in app.js passen
+
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'logo.js', 'dice3d.js', 'manifest.webmanifest'];
 const ASSETS = [
-  './',
-  'index.html',
-  'style.css',
-  'app.js',
-  'manifest.webmanifest',
+  ...CORE,
   'icons/icon.svg',
-  'logo.js',
-  'dice3d.js',
-  'icons/icon-petrol-180.png',
-  'icons/icon-sonne-180.png',
-  'icons/icon-himmel-180.png',
-  'icons/icon-koralle-180.png',
-  'icons/icon-petrol-192.png',
-  'icons/icon-petrol-512.png',
+  ...['petrol', 'himmel', 'sonne', 'koralle'].map(p => `icons/icon-${p}-180.png?v=${ICON_V}`),
+  `icons/icon-petrol-192.png?v=${ICON_V}`,
+  `icons/icon-petrol-512.png?v=${ICON_V}`,
 ];
 
+const scopePath = new URL(self.registration.scope).pathname;
+const isCore = url => {
+  const p = new URL(url).pathname;
+  return p === scopePath || CORE.some(f => f !== './' && p === scopePath + f);
+};
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(VERSION)
+      .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -31,19 +37,41 @@ self.addEventListener('activate', e => {
   );
 });
 
+async function notifyUpdate() {
+  const clients = await self.clients.matchAll();
+  clients.forEach(c => c.postMessage({ type: 'kb-updated' }));
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    fetch(req, { cache: 'no-cache' })
-      .then(res => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(VERSION).then(c => c.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req, { ignoreSearch: true })
-        .then(hit => hit || caches.match('index.html')))
-  );
+
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(req);
+    const hitCopy = hit && hit.clone();
+
+    // im Hintergrund frische Version holen und speichern
+    const fresh = fetch(req, { cache: 'no-cache' }).then(async res => {
+      if (!res.ok) return res;
+      let changed = false;
+      if (hitCopy && isCore(req.url)) {
+        const [oldText, newText] = await Promise.all([hitCopy.text(), res.clone().text()]);
+        changed = oldText !== newText;
+      }
+      await cache.put(req, res.clone());
+      if (changed) notifyUpdate();
+      return res;
+    });
+
+    if (hit) {
+      e.waitUntil(fresh.catch(() => {}));
+      return hit;
+    }
+    try {
+      return await fresh;
+    } catch (err) {
+      return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html'));
+    }
+  })());
 });

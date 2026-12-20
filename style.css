@@ -738,7 +738,22 @@ td.turn .cell:not(.filled):not(.struck) {
   box-shadow: 0 0 0 0 transparent;
 }
 .swatch:active { transform: scale(.88); }
-.swatch:disabled { opacity: .18; }
+.swatch { position: relative; }
+/* vergebene Farbe: blasser und durchgestrichen */
+.swatch:disabled { opacity: 1; overflow: hidden; background: color-mix(in srgb, var(--sc) 40%, var(--surface)); }
+.swatch:disabled::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--text);
+  opacity: .55;
+  transform: rotate(-45deg);
+}
 .swatch.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--sc); }
 .swatch.on::before { content: '✓'; font-size: 20px; color: rgba(0, 0, 0, .75); }
 

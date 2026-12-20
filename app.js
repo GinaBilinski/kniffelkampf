@@ -991,7 +991,19 @@
   // Speicher als "dauerhaft" markieren, damit iOS ihn nicht aufräumt
   navigator.storage?.persist?.().catch(() => {});
 
+  // Vorschaubilder der Farbwelten schon vorladen, damit sie im Menü sofort da sind
+  setTimeout(() => Object.keys(PALETTES).forEach(k => { new Image().src = `icons/icon-${k}-180.png?v=${ICON_V}`; }), 1200);
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // Neue Version im Hintergrund geladen: unsichtbar aktivieren, sobald die App verlassen wird
+    // (Spielstand ist immer gespeichert)
+    let updateReady = false;
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data && e.data.type === 'kb-updated') updateReady = true;
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && updateReady) location.reload();
+    });
   }
 })();
