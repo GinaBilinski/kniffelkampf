@@ -178,7 +178,7 @@
             if (S.screen === 'home') renderHome();
             pals.querySelectorAll('.pal').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } },
-        h('span', { class: 'pv', html: logoSvg(key) }), p.name)));
+        h('span', { class: 'pv', html: `<img src="icons/icon-${key}-180.png" alt="">` }), p.name)));
     const seg = h('div', { class: 'seg' },
       [['auto', 'Auto'], ['dark', 'Dunkel'], ['light', 'Hell']].map(([v, l]) =>
         h('button', { type: 'button', class: S.theme === v ? 'on' : '',
@@ -216,7 +216,7 @@
     if (!S.games.length) {
       // unser eigener weißer 3D-Würfel statt Emoji; Antippen würfelt
       const pal = document.documentElement.dataset.palette;
-      const logo = h('span', { class: 'empty-logo', html: logoHtml(pal, 54, { solo: true }), onclick: e => rollLogo(e.currentTarget) });
+      const logo = h('span', { class: 'empty-logo', html: logoHtml(pal, 42, { solo: true }), onclick: e => rollLogo(e.currentTarget) });
       root.append(h('div', { class: 'empty', style: 'margin-top:24px' },
         logo, 'Noch keine Spiele.', h('br'), 'Starte dein erstes Spiel!'));
       mountLogo(logo, pal);

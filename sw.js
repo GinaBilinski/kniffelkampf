@@ -1,7 +1,7 @@
 // Offline-Cache für Kniffelkampf.
 // Strategie: online immer die neueste Version laden (und im Cache ablegen),
 // offline aus dem Cache bedienen.
-const VERSION = 'kniffelkampf-v6';
+const VERSION = 'kniffelkampf-v7';
 const ASSETS = [
   './',
   'index.html',

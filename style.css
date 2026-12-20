@@ -259,7 +259,7 @@ input {
   border-radius: 22px;
   line-height: 1.5;
 }
-.empty-logo { display: block; width: 54px; height: 54px; margin: 14px auto 26px; cursor: pointer; touch-action: manipulation; }
+.empty-logo { display: block; width: 42px; height: 42px; margin: 18px auto 30px; cursor: pointer; touch-action: manipulation; }
 .lg-solo .lg-d2 { left: 0; top: 0; width: 100%; height: 100%; }
 .lg-solo .lg-d2 .lg-cv { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .3)); }
 
@@ -757,7 +757,7 @@ td.turn .cell:not(.filled):not(.struck) {
 }
 .pal:active { transform: scale(.94); }
 .pal .pv { width: 44px; height: 44px; border-radius: 13px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
-.pal .pv svg { width: 100%; height: 100%; display: block; }
+.pal .pv svg, .pal .pv img { width: 100%; height: 100%; display: block; }
 .pal.on { background: var(--surface2); color: var(--text); }
 
 .logo-sm { display: block; flex: none; overflow: visible; cursor: pointer; touch-action: manipulation; }

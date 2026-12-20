@@ -8,7 +8,7 @@
   const D = 10;        // Kameraabstand (entspricht CSS-Perspektive 5 × Kantenlänge)
   const FACTOR = 2.2;  // Canvas-Größe relativ zur Kantenlänge (Platz für Drehung)
   const GL_SIZE = 512; // Arbeitsfläche des gemeinsamen WebGL-Kontexts in Pixeln
-  const TILE = 128;    // Texturkachel je Seite
+  const TILE = 256;    // Texturkachel je Seite (Auflösung der Augen)
 
   // Augen (Koordinaten 0–100)
   const PIPS = {
