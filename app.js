@@ -8,6 +8,8 @@
   const COLORS = ['#8b7bff', '#ffc23d', '#2fd08a', '#ff6fa8', '#45b8ff', '#ff7a59',
                   '#c77dff', '#9bd84d', '#22c3b6', '#ff5d6c', '#5b7cff', '#c9a27c'];
   const { PALETTES, logoSvg } = window.KB;
+  // bei neuen Icon-Bildern erhöhen, damit Safari nicht die alten aus dem Zwischenspeicher nimmt
+  const ICON_V = 2;
   const MAX_PLAYERS = 8;
 
   const CATS = [
@@ -164,7 +166,7 @@
     mountLogo($('#homeLogo'), pal);
     mountLogo($('#gameLogo'), pal);
     // Homescreen-Icon passend zur Farbwelt (wird beim "Zum Home-Bildschirm" übernommen)
-    $('link[rel="apple-touch-icon"]').setAttribute('href', `icons/icon-${pal}-180.png`);
+    $('link[rel="apple-touch-icon"]').setAttribute('href', `icons/icon-${pal}-180.png?v=${ICON_V}`);
     $('link[rel="icon"]').setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(logoSvg(pal)));
   }
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
@@ -178,7 +180,7 @@
             if (S.screen === 'home') renderHome();
             pals.querySelectorAll('.pal').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } },
-        h('span', { class: 'pv', html: `<img src="icons/icon-${key}-180.png" alt="">` }), p.name)));
+        h('span', { class: 'pv', html: `<img src="icons/icon-${key}-180.png?v=${ICON_V}" alt="">` }), p.name)));
     const seg = h('div', { class: 'seg' },
       [['auto', 'Auto'], ['dark', 'Dunkel'], ['light', 'Hell']].map(([v, l]) =>
         h('button', { type: 'button', class: S.theme === v ? 'on' : '',
