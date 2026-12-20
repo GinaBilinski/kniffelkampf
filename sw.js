@@ -3,7 +3,7 @@
 // und im Hintergrund online nach einer neueren Version schauen.
 // Hat sich der App-Code geändert, bekommt die App Bescheid und aktualisiert sich
 // unsichtbar, sobald sie in den Hintergrund geht.
-const VERSION = 'kniffelkampf-v12';
+const VERSION = 'kniffelkampf-v13';
 const ICON_V = 2; // muss zu ICON_V in app.js passen
 
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'logo.js', 'dice3d.js', 'manifest.webmanifest'];
@@ -45,6 +45,26 @@ async function notifyUpdate() {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+
+  // Die Seite selbst (index.html) immer zuerst frisch aus dem Netz holen: sonst liest das iPhone beim
+  // "Zum Home-Bildschirm" eine alte gespeicherte Version. Ohne Netz oder nach 3 s aus dem Speicher.
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const net = fetch(req, { cache: 'no-cache' }).then(res => {
+        if (res.ok) cache.put('index.html', res.clone());
+        return res;
+      });
+      e.waitUntil(net.catch(() => {}));
+      const slow = new Promise(r => setTimeout(r, 3000)).then(() => cache.match('index.html'));
+      try {
+        return (await Promise.race([net, slow.then(r => r || net)])) || await net;
+      } catch (err) {
+        return (await cache.match('index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
 
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
