@@ -1,9 +1,9 @@
 // Offline-Speicher für Kniffelkampf.
-// Strategie: sofort aus dem Speicher antworten (schneller Start, Bilder sofort da)
-// und im Hintergrund online nach einer neueren Version schauen.
+// Strategie: Seite, App-Code und Design online immer frisch (nach 3 s oder offline aus dem Speicher),
+// Bilder sofort aus dem Speicher und im Hintergrund aktualisiert.
 // Hat sich der App-Code geändert, bekommt die App Bescheid und aktualisiert sich
 // unsichtbar, sobald sie in den Hintergrund geht.
-const VERSION = 'kniffelkampf-v17';
+const VERSION = 'kniffelkampf-v19';
 const ICON_V = 2; // muss zu ICON_V in app.js passen
 
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'logo.js', 'dice3d.js', 'manifest.webmanifest'];
@@ -48,6 +48,25 @@ self.addEventListener('fetch', e => {
 
   // Die Seite selbst (index.html) immer zuerst frisch aus dem Netz holen: sonst liest das iPhone beim
   // "Zum Home-Bildschirm" eine alte gespeicherte Version. Ohne Netz oder nach 3 s aus dem Speicher.
+  // App-Code und Design (CORE) genauso: online immer die neueste Version, sonst aus dem Speicher
+  if (req.mode !== 'navigate' && isCore(req.url)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      const net = fetch(req, { cache: 'no-cache' }).then(res => {
+        if (res.ok) cache.put(req, res.clone());
+        return res;
+      });
+      e.waitUntil(net.catch(() => {}));
+      const slow = new Promise(r => setTimeout(r, 3000)).then(() => cache.match(req));
+      try {
+        return (await Promise.race([net, slow.then(r => r || net)])) || await net;
+      } catch (err) {
+        return (await cache.match(req, { ignoreSearch: true })) || Response.error();
+      }
+    })());
+    return;
+  }
+
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       const cache = await caches.open(VERSION);

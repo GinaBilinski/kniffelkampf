@@ -700,7 +700,7 @@
     items.push(menuBtn('Neues Spiel starten', () => { closeSheet(); rematch(); }));
     items.push(menuBtn('Spiel löschen', () => confirmSheet(
       'Spiel löschen?',
-      'Das Spiel wird endgültig entfernt – auch aus dem Verlauf.',
+      'Das Spiel wird endgültig entfernt.',
       'Löschen', deleteGame, true), 'danger'));
 
     openSheet(h('div', {}, sheetHead('Menü'), themeSeg(), h('div', { class: 'menu-list' }, items)));
