@@ -160,7 +160,15 @@
     const pal = PALETTES[S.palette] ? S.palette : 'petrol';
     root.dataset.mode = dark ? 'dark' : 'light';
     root.dataset.palette = pal;
-    $('meta[name="theme-color"]').setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+    // Statusleiste: theme-color als neues Element einsetzen (iOS reagiert nicht immer auf geänderte Werte)
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    const oldMeta = $('meta[name="theme-color"]');
+    if (!oldMeta || oldMeta.content !== bg) {
+      const m = document.createElement('meta');
+      m.name = 'theme-color'; m.content = bg;
+      oldMeta ? oldMeta.replaceWith(m) : document.head.append(m);
+    }
+    document.body.style.backgroundColor = bg; // body-Hintergrund bestimmt die Farbe des Balkens
     $('#homeLogo').innerHTML = logoHtml(pal, 44);
     $('#gameLogo').innerHTML = logoHtml(pal, 40);
     mountLogo($('#homeLogo'), pal);

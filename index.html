@@ -13,6 +13,16 @@
   <link rel="apple-touch-icon" href="icons/icon-petrol-180.png?v=2">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Farbwelt & Hell/Dunkel schon vor dem ersten Bild setzen (iOS färbt die Statusleiste nach dem Seitenhintergrund)
+    try {
+      var s = JSON.parse(localStorage.getItem('kniffelblock.v2')) || {};
+      var p = { wald: 'petrol', indigo: 'himmel', beere: 'koralle' }[s.palette] || s.palette;
+      if (['petrol', 'himmel', 'sonne', 'koralle'].indexOf(p) >= 0) document.documentElement.dataset.palette = p;
+      var t = s.theme || 'auto';
+      document.documentElement.dataset.mode = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+    } catch (e) {}
+  </script>
   <title>Kniffelkampf</title>
 </head>
 <body>
