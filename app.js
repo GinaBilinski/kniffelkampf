@@ -195,17 +195,12 @@
   }
   Object.keys(PALETTES).forEach(previewImg);
 
-  // iOS färbt den Balken hinter der Uhrzeit nur beim Start der Homescreen-App.
-  // Nach einem Wechsel von Farbwelt oder Hell/Dunkel lädt die App deshalb beim Schließen des Menüs kurz neu (ohne Intro).
-  let barDirty = false;
-  const isHomeApp = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-
   function themeSeg() {
     const pals = h('div', { class: 'palettes' },
       Object.entries(PALETTES).map(([key, p]) =>
         h('button', { type: 'button', class: 'pal' + (S.palette === key ? ' on' : ''),
           onclick: e => {
-            S.palette = key; save(); applyTheme(); barDirty = true;
+            S.palette = key; save(); applyTheme();
             if (S.screen === 'home') renderHome();
             pals.querySelectorAll('.pal').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } },
@@ -214,7 +209,7 @@
       [['auto', 'Auto'], ['dark', 'Dunkel'], ['light', 'Hell']].map(([v, l]) =>
         h('button', { type: 'button', class: S.theme === v ? 'on' : '',
           onclick: e => {
-            S.theme = v; save(); applyTheme(); barDirty = true;
+            S.theme = v; save(); applyTheme();
             seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } }, l)));
     // Endsumme verstecken: macht es bis zum Schluss spannend (nur die Endsumme, alles andere bleibt sichtbar)
@@ -579,14 +574,7 @@
     if (sheet.hidden) return;
     if (document.activeElement && sheet.contains(document.activeElement)) document.activeElement.blur();
     sheet.classList.remove('open');
-    sheetTimer = setTimeout(() => {
-      sheet.hidden = true;
-      if (barDirty && isHomeApp()) {
-        barDirty = false;
-        try { sessionStorage.setItem('kb-skip-intro', '1'); } catch (e) { /* ignore */ }
-        location.reload();
-      }
-    }, 340);
+    sheetTimer = setTimeout(() => { sheet.hidden = true; }, 340);
   }
   sheet.querySelector('.backdrop').addEventListener('click', closeSheet);
 
@@ -800,9 +788,7 @@
   /* ================= Intro & Logo ================= */
   function runIntro() {
     const intro = $('#intro');
-    let skip = false;
-    try { skip = sessionStorage.getItem('kb-skip-intro') === '1'; sessionStorage.removeItem('kb-skip-intro'); } catch (e) { /* ignore */ }
-    if (skip || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
     $('#introLogo').innerHTML = logoHtml(document.documentElement.dataset.palette, 148);
     mountLogo($('#introLogo'), document.documentElement.dataset.palette);
     // Die Würfel überschlagen sich beim Hereinrollen

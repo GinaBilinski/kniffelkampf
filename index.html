@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kniffelkampf">
   <meta name="theme-color" content="#061214">
   <meta name="format-detection" content="telephone=no">
@@ -15,13 +15,13 @@
   <link rel="stylesheet" href="style.css">
   <script>
     // Farbwelt & Hell/Dunkel schon vor dem ersten Bild setzen (iOS färbt die Statusleiste nach dem Seitenhintergrund)
+    if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('home-app');
     try {
       var s = JSON.parse(localStorage.getItem('kniffelblock.v2')) || {};
       var p = { wald: 'petrol', indigo: 'himmel', beere: 'koralle' }[s.palette] || s.palette;
       if (['petrol', 'himmel', 'sonne', 'koralle'].indexOf(p) >= 0) document.documentElement.dataset.palette = p;
       var t = s.theme || 'auto';
       document.documentElement.dataset.mode = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
-      if (sessionStorage.getItem('kb-skip-intro') === '1') document.documentElement.classList.add('no-intro');
     } catch (e) {}
   </script>
   <title>Kniffelkampf</title>
