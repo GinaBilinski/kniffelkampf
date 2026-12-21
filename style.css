@@ -910,3 +910,6 @@ td.turn .cell:not(.filled):not(.struck) {
 .lg-cv { position: absolute; display: block; pointer-events: none; }
 .lg-d2 .lg-cv { filter: drop-shadow(0 2px 2.5px rgba(0, 0, 0, .28)); }
 .intro-logo .lg-d2 .lg-cv { filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .3)); }
+
+/* Neuladen nach Farbwechsel: kein Intro */
+.no-intro #intro { display: none; }

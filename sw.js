@@ -3,7 +3,7 @@
 // Bilder sofort aus dem Speicher und im Hintergrund aktualisiert.
 // Hat sich der App-Code geändert, bekommt die App Bescheid und aktualisiert sich
 // unsichtbar, sobald sie in den Hintergrund geht.
-const VERSION = 'kniffelkampf-v20';
+const VERSION = 'kniffelkampf-v21';
 const ICON_V = 2; // muss zu ICON_V in app.js passen
 
 const CORE = ['./', 'index.html', 'style.css', 'app.js', 'logo.js', 'dice3d.js', 'manifest.webmanifest'];

@@ -21,6 +21,7 @@
       if (['petrol', 'himmel', 'sonne', 'koralle'].indexOf(p) >= 0) document.documentElement.dataset.palette = p;
       var t = s.theme || 'auto';
       document.documentElement.dataset.mode = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+      if (sessionStorage.getItem('kb-skip-intro') === '1') document.documentElement.classList.add('no-intro');
     } catch (e) {}
   </script>
   <title>Kniffelkampf</title>
