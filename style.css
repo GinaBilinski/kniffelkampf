@@ -919,5 +919,5 @@ html.home-app, html.home-app body { min-height: 100vh; }
 html.home-app .screen, html.home-app .sheet-wrap, html.home-app .overlay { bottom: auto; height: 100vh; }
 /* iOS legt oben eine Unschärfe über die App (Statusleiste + ein Stück darunter).
    Logo und Titel rücken darunter; im unscharfen Bereich ist nur einfarbiger Hintergrund. */
-html.home-app .topbar { padding-top: calc(env(safe-area-inset-top) + 25px); }
-html.home-app .page-inner { padding-top: calc(env(safe-area-inset-top) + 29px); }
+html.home-app .topbar { padding-top: calc(env(safe-area-inset-top) + 12px); }
+html.home-app .page-inner { padding-top: calc(env(safe-area-inset-top) + 18px); }
