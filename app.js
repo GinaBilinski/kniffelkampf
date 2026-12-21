@@ -224,6 +224,9 @@
     return [h('div', { class: 'field-label' }, 'Farbwelt'), pals, h('div', { class: 'field-label' }, 'Hell / Dunkel'), seg,
       h('div', { class: 'field-label' }, 'Endsumme im Spiel'), totSeg];
   }
+  // Versionsnummer unten im Menü (gleiche Zahl wie VERSION in sw.js), damit man sieht, welche Version läuft
+  const APP_VERSION = 28;
+  const versionLine = () => h('div', { class: 'app-version' }, `Version ${APP_VERSION}`);
 
   /* ================= Navigation ================= */
   function go(screen, id) {
@@ -319,7 +322,7 @@
   }
 
   $('#newGame').addEventListener('click', () => { shuffleColors(); go('setup'); });
-  $('#homeSettings').addEventListener('click', () => openSheet(h('div', {}, sheetHead('Einstellungen'), themeSeg())));
+  $('#homeSettings').addEventListener('click', () => openSheet(h('div', {}, sheetHead('Einstellungen'), themeSeg(), versionLine())));
 
   /* ================= Neues Spiel ================= */
   function recentNames() {
@@ -711,7 +714,7 @@
       'Das Spiel wird endgültig entfernt.',
       'Löschen', deleteGame, true), 'danger'));
 
-    openSheet(h('div', {}, sheetHead('Menü'), themeSeg(), h('div', { class: 'menu-list' }, items)));
+    openSheet(h('div', {}, sheetHead('Menü'), themeSeg(), h('div', { class: 'menu-list' }, items), versionLine()));
   }
 
   /* ================= Gewinner ================= */
