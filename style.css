@@ -920,5 +920,3 @@ html.home-app .screen, html.home-app .sheet-wrap, html.home-app .overlay { botto
 /* iOS 26 legt oben eine Unschärfe über Homescreen-Web-Apps: Logo und Titel ca. 3 mm tiefer, damit sie scharf bleiben */
 html.home-app .topbar { padding-top: calc(env(safe-area-inset-top) + 26px); }
 html.home-app .page-inner { padding-top: calc(env(safe-area-inset-top) + 32px); }
-
-.app-version { margin: 18px 0 2px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); opacity: .7; }
