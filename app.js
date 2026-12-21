@@ -171,6 +171,22 @@
   }
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
+  // Vorschaubilder der Farbwelten: sofort beim Start geladen und fertig dekodiert im Speicher gehalten,
+  // damit sie beim Öffnen des Menüs ohne Verzögerung da sind
+  const PREVIEW = {};
+  function previewImg(key) {
+    if (!PREVIEW[key]) {
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'sync';
+      img.src = `icons/icon-${key}-180.png?v=${ICON_V}`;
+      img.decode?.().catch(() => {});
+      PREVIEW[key] = img;
+    }
+    return PREVIEW[key];
+  }
+  Object.keys(PALETTES).forEach(previewImg);
+
   function themeSeg() {
     const pals = h('div', { class: 'palettes' },
       Object.entries(PALETTES).map(([key, p]) =>
@@ -180,7 +196,7 @@
             if (S.screen === 'home') renderHome();
             pals.querySelectorAll('.pal').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } },
-        h('span', { class: 'pv', html: `<img src="icons/icon-${key}-180.png?v=${ICON_V}" alt="">` }), p.name)));
+        h('span', { class: 'pv' }, previewImg(key)), p.name)));
     const seg = h('div', { class: 'seg' },
       [['auto', 'Auto'], ['dark', 'Dunkel'], ['light', 'Hell']].map(([v, l]) =>
         h('button', { type: 'button', class: S.theme === v ? 'on' : '',
@@ -528,7 +544,8 @@
     if (justFinished) setTimeout(showWinner, 350);
   }
 
-  $('#btnHome').addEventListener('click', () => go('home'));
+  // Logo im Spiel: würfeln wie auf der Startseite (zurück geht's über das Menü)
+  $('#btnHome').addEventListener('click', () => { rollLogo($('#gameLogo')); scheduleIdleRoll(); });
   $('#btnTrophy').addEventListener('click', showWinner);
   $('#btnMenu').addEventListener('click', openMenu);
 
@@ -677,17 +694,10 @@
       items.push(unlocked === g.id
         ? menuBtn('Korrektur abschließen', () => { closeSheet(); unlocked = null; renderGame(); })
         : menuBtn('Einträge korrigieren', () => { closeSheet(); unlocked = g.id; renderGame(); toast('Felder können jetzt geändert werden'); }));
-    } else if (hasEntries(g)) {
-      items.push(menuBtn('Spiel beenden & werten', () => confirmSheet(
-        'Spiel jetzt beenden?',
-        'Das Spiel wird mit dem aktuellen Punktestand gewertet und erscheint im Verlauf.',
-        'Beenden', () => {
-          g.finished = true; g.endedEarly = true; g.finishedAt = g.updated = Date.now();
-          save(); renderGame(); showWinner();
-        })));
     }
 
-    items.push(menuBtn('Neues Spiel', () => { closeSheet(); rematch(); }));
+    items.push(menuBtn(g.finished ? 'Zur Startseite' : 'Spiel speichern & verlassen', () => { closeSheet(); go('home'); }));
+    items.push(menuBtn('Neues Spiel starten', () => { closeSheet(); rematch(); }));
     items.push(menuBtn('Spiel löschen', () => confirmSheet(
       'Spiel löschen?',
       'Das Spiel wird endgültig entfernt – auch aus dem Verlauf.',
@@ -1006,7 +1016,6 @@
   navigator.storage?.persist?.().catch(() => {});
 
   // Vorschaubilder der Farbwelten schon vorladen, damit sie im Menü sofort da sind
-  setTimeout(() => Object.keys(PALETTES).forEach(k => { new Image().src = `icons/icon-${k}-180.png?v=${ICON_V}`; }), 1200);
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
