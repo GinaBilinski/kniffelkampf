@@ -917,8 +917,8 @@ html.home-app, html.home-app body { min-height: 100vh; }
 /* iOS 26 macht die App mit "black-translucent" zu kurz: "bottom: 0" endet über dem unteren Rand.
    Darum die Höhe aus der vollen Bildschirmhöhe (100vh) statt aus "bottom: 0". */
 html.home-app .screen, html.home-app .sheet-wrap, html.home-app .overlay { bottom: auto; height: 100vh; }
-/* iOS 26 legt oben eine Unschärfe über Homescreen-Web-Apps: Logo und Titel ca. 2 mm tiefer, damit sie scharf bleiben */
-html.home-app .topbar { padding-top: calc(env(safe-area-inset-top) + 21px); }
-html.home-app .page-inner { padding-top: calc(env(safe-area-inset-top) + 27px); }
+/* iOS 26 legt oben eine Unschärfe über Homescreen-Web-Apps: Logo und Titel ca. 3 mm tiefer, damit sie scharf bleiben */
+html.home-app .topbar { padding-top: calc(env(safe-area-inset-top) + 26px); }
+html.home-app .page-inner { padding-top: calc(env(safe-area-inset-top) + 32px); }
 
 .app-version { margin: 18px 0 2px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); opacity: .7; }

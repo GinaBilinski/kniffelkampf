@@ -225,7 +225,7 @@
       h('div', { class: 'field-label' }, 'Endsumme im Spiel'), totSeg];
   }
   // Versionsnummer unten im Menü (gleiche Zahl wie VERSION in sw.js), damit man sieht, welche Version läuft
-  const APP_VERSION = 28;
+  const APP_VERSION = 29;
   const versionLine = () => h('div', { class: 'app-version' }, `Version ${APP_VERSION}`);
 
   /* ================= Navigation ================= */
