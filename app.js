@@ -212,17 +212,22 @@
             S.theme = v; save(); applyTheme();
             seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
           } }, l)));
-    // Endsumme verstecken: macht es bis zum Schluss spannend (nur die Endsumme, alles andere bleibt sichtbar)
-    const totSeg = h('div', { class: 'seg seg2' },
+    return [h('div', { class: 'field-label' }, 'Farbwelt'), pals, h('div', { class: 'field-label' }, 'Hell / Dunkel'), seg,
+      h('div', { class: 'field-label' }, 'Summen im Spiel'), sumsSeg()];
+  }
+
+  // Summen verstecken: macht es bis zum Schluss spannend. Versteckt alle Summen, Bonus und Endsumme,
+  // bis das Spiel beendet ist. Gibt es im Menü und beim Anlegen eines neuen Spiels.
+  function sumsSeg() {
+    const el = h('div', { class: 'seg seg2' },
       [[false, 'Anzeigen'], [true, 'Verstecken']].map(([v, l]) =>
         h('button', { type: 'button', class: !!S.hideTotal === v ? 'on' : '',
           onclick: e => {
             S.hideTotal = v; save();
-            totSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
+            el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.currentTarget));
             if (S.screen === 'game') renderGame(); else if (S.screen === 'home') renderHome();
           } }, l)));
-    return [h('div', { class: 'field-label' }, 'Farbwelt'), pals, h('div', { class: 'field-label' }, 'Hell / Dunkel'), seg,
-      h('div', { class: 'field-label' }, 'Endsumme im Spiel'), totSeg];
+    return el;
   }
 
   /* ================= Navigation ================= */
@@ -402,6 +407,9 @@
     });
     $('#addPlayer').disabled = S.names.length >= MAX_PLAYERS;
     renderRecent();
+    const opt = $('#sumsOpt');
+    opt.innerHTML = '';
+    opt.append(h('div', { class: 'card-title' }, 'Summen im Spiel'), sumsSeg());
   }
 
   function renderRecent() {
@@ -492,12 +500,12 @@
       }),
     );
 
-    const sumRow = (label, fn, extra = '') => h('tr', { class: 'sum ' + extra },
-      h('th', { class: 'lbl' }, label),
-      P.map((p, i) => h('td', {}, fn(T[i], p))));
-
     const best = Math.max(...T.map(t => t.total));
     const hideTot = S.hideTotal && !g.finished; // nach Spielende wird immer aufgedeckt
+
+    const sumRow = (label, fn, extra = '') => h('tr', { class: 'sum ' + extra },
+      h('th', { class: 'lbl' }, label),
+      P.map((p, i) => h('td', {}, hideTot ? h('span', { class: 'hid-sum', 'aria-label': 'versteckt' }, '?') : fn(T[i], p))));
 
     const body = h('tbody', {},
       secRow('Oberer Teil'),
